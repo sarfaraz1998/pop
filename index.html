@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthify Me | Online Fitness</title>
+  <style>
+    /* Basic page styles */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: #23332b;
+      background-color: #f7f8f2;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 16px 8%;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e4e9df;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: #285d43;
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      color: #23332b;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #39845d;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 6px;
+      color: #ffffff;
+      background-color: #347653;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background-color: #285d43;
+    }
+
+    .hero {
+      padding: 80px 8%;
+      background-color: #e7f2df;
+      text-align: center;
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      margin: 0 auto 15px;
+      color: #285d43;
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 25px;
+      color: #52645a;
+      font-size: 18px;
+    }
+
+    section {
+      padding: 60px 8%;
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 8px;
+      color: #285d43;
+      font-size: 32px;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: #607066;
+    }
+
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 24px;
+      border: 1px solid #e1e8dc;
+      border-radius: 10px;
+      background-color: #ffffff;
+    }
+
+    .card h3 {
+      margin: 8px 0;
+      color: #285d43;
+    }
+
+    .card p {
+      margin: 0;
+      color: #607066;
+    }
+
+    .icon {
+      font-size: 32px;
+    }
+
+    .coaches {
+      background-color: #edf2e8;
+    }
+
+    .coach-card {
+      text-align: center;
+    }
+
+    .coach-initial {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 12px;
+      place-items: center;
+      border-radius: 50%;
+      color: #ffffff;
+      background-color: #6b9b70;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .review {
+      border-left: 4px solid #72a879;
+      font-style: italic;
+    }
+
+    .review strong {
+      display: block;
+      margin-top: 12px;
+      color: #285d43;
+      font-style: normal;
+    }
+
+    .price {
+      color: #285d43;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .contact {
+      background-color: #e7f2df;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbd6c8;
+      border-radius: 5px;
+      background-color: #ffffff;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    #formMessage {
+      color: #285d43;
+      font-weight: bold;
+    }
+
+    footer {
+      padding: 25px 8%;
+      color: #ffffff;
+      background-color: #23332b;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 16px 5%;
+      }
+
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav ul {
+        gap: 12px 18px;
+      }
+
+      .hero {
+        padding: 60px 6%;
+      }
+
+      section {
+        padding: 45px 6%;
+      }
+
+      .card-list,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="logo" href="#home">Healthify Me</a>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#coaches">Coaches</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="button" href="#contact">Get started</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>Feel stronger. Live healthier.</h1>
+      <p>Reach your fitness goals with friendly online coaching, workouts that fit your life, and a team that supports you.</p>
+      <a class="button" href="#services">Explore our services</a>
+    </section>
+
+    <section id="services">
+      <div class="section-heading">
+        <h2>Our Fitness Services</h2>
+        <p>Simple, flexible support for your health and wellbeing.</p>
+      </div>
+      <div class="card-list">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🏋️</div>
+          <h3>Personal Training</h3>
+          <p>One-on-one online sessions with a coach who creates a plan around your goals and experience.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧘</div>
+          <h3>Yoga &amp; Mobility</h3>
+          <p>Improve flexibility, balance, and relaxation with live classes and guided routines.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🥗</div>
+          <h3>Nutrition Guidance</h3>
+          <p>Get practical tips for balanced meals and healthy habits from a nutrition coach.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">💻</div>
+          <h3>Live Online Classes</h3>
+          <p>Join group strength, cardio, and stretching sessions from home, wherever you are.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📅</div>
+          <h3>Custom Fitness Plans</h3>
+          <p>Follow a weekly workout plan designed to match your schedule and fitness level.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🌿</div>
+          <h3>Wellbeing Coaching</h3>
+          <p>Build healthier routines around sleep, stress, movement, and everyday energy.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="coaches" id="coaches">
+      <div class="section-heading">
+        <h2>Meet Our Coaches</h2>
+        <p>Experienced, encouraging coaches ready to help you get started.</p>
+      </div>
+      <div class="card-list">
+        <article class="card coach-card">
+          <div class="coach-initial" aria-hidden="true">AS</div>
+          <h3>Ananya Sharma</h3>
+          <p>Personal Trainer · Strength &amp; Fitness</p>
+        </article>
+        <article class="card coach-card">
+          <div class="coach-initial" aria-hidden="true">RM</div>
+          <h3>Rohan Mehta</h3>
+          <p>Yoga Instructor · Mobility &amp; Balance</p>
+        </article>
+        <article class="card coach-card">
+          <div class="coach-initial" aria-hidden="true">MI</div>
+          <h3>Meera Iyer</h3>
+          <p>Nutrition Coach · Healthy Eating</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="section-heading">
+        <h2>Member Reviews</h2>
+        <p>Real people, making progress in their own way.</p>
+      </div>
+      <div class="card-list">
+        <article class="card review">
+          <p>“The online sessions fit perfectly into my day. My coach keeps me motivated without putting pressure on me.”</p>
+          <strong>— Priya K., Mumbai</strong>
+        </article>
+        <article class="card review">
+          <p>“I feel stronger and have learned habits I can actually stick with. I look forward to my workouts now!”</p>
+          <strong>— Arjun S., Bengaluru</strong>
+        </article>
+        <article class="card review">
+          <p>“The nutrition advice is simple and realistic. I feel healthier without giving up the food I love.”</p>
+          <strong>— Kavya R., Pune</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="section-heading">
+        <h2>Membership Plans</h2>
+        <p>Choose the support that works for you. Prices are in Indian rupees.</p>
+      </div>
+      <div class="card-list">
+        <article class="card">
+          <h3>Starter</h3>
+          <p class="price">₹999 / month</p>
+          <p>Workout library, weekly group classes, and community support.</p>
+        </article>
+        <article class="card">
+          <h3>Personal</h3>
+          <p class="price">₹2,499 / month</p>
+          <p>Everything in Starter, plus weekly personal coaching and a custom plan.</p>
+        </article>
+        <article class="card">
+          <h3>Together</h3>
+          <p class="price">₹4,499 / month</p>
+          <p>Personal coaching and fitness plans for two people to enjoy together.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-heading">
+        <h2>Start Your Fitness Journey</h2>
+        <p>Send us a message and our team will get back to you.</p>
+      </div>
+      <div class="contact-layout">
+        <div>
+          <h3>Contact Healthify Me</h3>
+          <p>Email: hello@healthifyme.example</p>
+          <p>Phone: +91 11 4001 2345</p>
+          <h3>Our address</h3>
+          <p>24, Green Park Main Market<br>Green Park, New Delhi, Delhi 110016<br>India</p>
+        </div>
+        <form id="contactForm">
+          <div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" required>
+          </div>
+          <div>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required>
+          </div>
+          <div>
+            <label for="interest">I'm interested in</label>
+            <select id="interest" name="interest">
+              <option>Personal training</option>
+              <option>Yoga and mobility</option>
+              <option>Nutrition guidance</option>
+              <option>Online classes</option>
+              <option>Membership plans</option>
+            </select>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you're looking for"></textarea>
+          </div>
+          <button class="button" type="submit">Send message</button>
+          <p id="formMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Healthify Me</strong> — Your health, your pace.</p>
+    <p>&copy; <span id="year"></span> Healthify Me. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Show a confirmation when the contact form is submitted.
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      formMessage.textContent = "Thank you! Your message is ready. Our team will be in touch.";
+      contactForm.reset();
+    });
+
+    // Keep the copyright year up to date.
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
