@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Alert!!!</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .page {
+      display: none;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* First page */
+    #page1 {
+      background: center / cover no-repeat url(Screenshot\ \(1\).png);
+      display: grid;
+      place-items: center;
+    }
+
+    .start-image {
+      width: 400px;
+      height: 250px;
+      object-fit: cover;
+      border: 3px solid white;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 0 24px #000;
+      transition: transform 0.2s;
+    }
+
+    .start-image:hover {
+      transform: scale(1.08);
+    }
+
+    /* Second page: solid background, no center image */
+    #page2 {
+      background: center / cover no-repeat url(Windows\ Security_\ Action\ Needed.jpg);;
+      cursor: none;
+      user-select: none;
+    }
+
+    .description {
+      position: absolute;
+      top: 0;
+      left: 25%;
+      z-index: 2;
+      width: 50%;
+      padding: 18px 24px;
+      color: white;
+      background: rgba(0, 0, 0, 0.78);
+      font-weight: bold;
+      line-height: 1.5;
+    }
+
+    /* Alert sign stays on page 2 */
+    .warning {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: clamp(110px, 20vw, 190px);
+      height: clamp(110px, 20vw, 190px);
+      transform: translate(-50%, -50%);
+      color: #ff3030;
+      filter: drop-shadow(0 0 14px red);
+      animation: flash 0.7s steps(2, start) infinite;
+    }
+
+    .warning svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes flash {
+      to {
+        visibility: hidden;
+      }
+    }
+
+    .flash-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: white;
+      animation: screenFlash 0.35s steps(2, start) infinite;
+    }
+
+    @keyframes screenFlash {
+      50% {
+        background: #ff1b1b;
+      }
+    }
+
+    .flash-overlay.hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <main id="page1" class="page active">
+    <img
+      class="start-image"
+      src="Facebook Security Alert Dialog.png"
+      alt="Click to continue"
+      title="Click to continue"
+    >
+  </main>
+
+  <section id="page2" class="page" aria-label="Warning screen">
+    <div class="description">
+      SYSTEM NOTICE: An unusual signal has been detected. Please do not shutdown or restart your system. Please call Windows Support for help. (+1-202-280-0640)
+    </div>
+
+    <div class="warning" aria-label="Warning">
+      <svg viewBox="0 0 100 90" role="img" aria-hidden="true">
+        <path
+          d="M50 5 L95 83 H5 Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="7"
+          stroke-linejoin="round"
+        />
+        <line
+          x1="50"
+          y1="31"
+          x2="50"
+          y2="56"
+          stroke="currentColor"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+        <circle cx="50" cy="69" r="4" fill="currentColor" />
+      </svg>
+    </div>
+
+    <div id="flash" class="flash-overlay"></div>
+  </section>
+
+  <audio id="sound" src="TTS Task 11-25-2026, 5-37-02 PM.mp3" loop preload="auto"></audio>
+
+  <script>
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const flash = document.getElementById("flash");
+    const sound = document.getElementById("sound");
+
+    document.querySelector(".start-image").addEventListener("click", async () => {
+      page1.classList.remove("active");
+      page2.classList.add("active");
+
+      try {
+        await document.documentElement.requestFullscreen();
+      } catch (error) {
+        console.warn("Fullscreen was not allowed:", error);
+      }
+
+      sound.play().catch(error => {
+        console.warn("Audio playback was not allowed:", error);
+      });
+
+      setTimeout(() => {
+        flash.classList.add("hidden");
+      }, 2500);
+    });
+
+    page2.addEventListener("contextmenu", event => event.preventDefault());
+    page2.addEventListener("mousedown", event => event.preventDefault());
+    page2.addEventListener("auxclick", event => event.preventDefault());
+  </script>
+</body>
+</html>
